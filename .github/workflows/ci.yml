@@ -21,7 +21,7 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Demo smoke (golden: 4 pass · 4 fail)
+      - name: "Demo smoke (golden: 4 pass · 4 fail)"
         run: |
           set -e
           OUT=$(bun run demo)
