@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RaceBench — concurrency property tests</title>
+  <link rel="stylesheet" href="styles.css?XTransformPort=__XT_PORT__">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">RaceBench</span>
+        <span class="badge">v0.1.0</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="RaceBench sections">
+        <button class="tab active" data-tab="scenarios" role="tab" aria-selected="true">Scenarios</button>
+        <button class="tab" data-tab="results" role="tab" aria-selected="false">Results</button>
+        <button class="tab" data-tab="docs" role="tab" aria-selected="false">Docs</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden">⚠ API unreachable — is the RaceBench server running?</div>
+
+  <main>
+    <section id="tab-scenarios" class="tab-panel active" role="tabpanel"></section>
+    <section id="tab-results" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-docs" class="tab-panel" role="tabpanel"></section>
+  </main>
+
+  <footer class="site-footer">RaceBench v0.1.0 · MIT · Built by Anik Paul · CLI ⇄ UI parity</footer>
+
+  <script>window.XT_PORT = __XT_PORT__;</script>
+  <script src="app.js?XTransformPort=__XT_PORT__"></script>
+</body>
+</html>

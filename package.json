@@ -1,0 +1,30 @@
+{
+  "name": "racebench",
+  "version": "0.1.0",
+  "description": "Fire 50 identical requests at your endpoint. Watch what survives. Declarative concurrency property tests for live REST APIs.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "racebench": "bin/racebench.mjs"
+  },
+  "scripts": {
+    "cli": "tsx src/cli/index.ts",
+    "dev": "tsx watch src/server/index.ts",
+    "dev:fixture": "tsx fixtures/demo-races/server.ts",
+    "demo": "tsx src/cli/index.ts demo",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

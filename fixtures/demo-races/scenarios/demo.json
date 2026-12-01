@@ -1,0 +1,58 @@
+{
+  "name": "demo-suite",
+  "baseUrl": "http://127.0.0.1:3113",
+  "scenarios": [
+    {
+      "name": "counter: parallel increments are not lost",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": {} }],
+      "fire": { "count": 50, "request": { "method": "POST", "path": "/api/counter/increment", "body": {} } },
+      "verify": { "request": { "method": "GET", "path": "/api/state" }, "field": "counter" },
+      "invariant": { "kind": "exact-count", "expectedSource": "success-count" }
+    },
+    {
+      "name": "counter: atomic increments preserve every update",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": {} }],
+      "fire": { "count": 50, "request": { "method": "POST", "path": "/api/counter/atomic", "body": {} } },
+      "verify": { "request": { "method": "GET", "path": "/api/state" }, "field": "atomic" },
+      "invariant": { "kind": "exact-count", "expectedSource": "success-count" }
+    },
+    {
+      "name": "coupon: limited stock cannot be oversold",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": { "stock": 1 } }],
+      "fire": { "count": 25, "request": { "method": "POST", "path": "/api/coupon/redeem", "body": {} } },
+      "invariant": { "kind": "at-most", "max": 1, "of": "success-count" }
+    },
+    {
+      "name": "coupon: atomic reserve never oversells",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": { "stock": 1 } }],
+      "fire": { "count": 25, "request": { "method": "POST", "path": "/api/coupon/redeem-safe", "body": {} } },
+      "invariant": { "kind": "at-most", "max": 1, "of": "success-count" }
+    },
+    {
+      "name": "coupon-code: parallel mints must be unique (RB-003)",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": {} }],
+      "fire": { "count": 25, "request": { "method": "POST", "path": "/api/code/mint", "body": {} } },
+      "invariant": { "kind": "uniqueness", "of": "body.code" }
+    },
+    {
+      "name": "coupon-code: atomic mint never duplicates",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": {} }],
+      "fire": { "count": 25, "request": { "method": "POST", "path": "/api/code/mint-safe", "body": {} } },
+      "invariant": { "kind": "uniqueness", "of": "body.code" }
+    },
+    {
+      "name": "version: committed counter is monotonic across runs",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": {} }],
+      "fire": { "count": 20, "request": { "method": "POST", "path": "/api/version/bump", "body": {} } },
+      "verify": { "request": { "method": "GET", "path": "/api/state" }, "field": "version" },
+      "invariant": { "kind": "monotonic" }
+    },
+    {
+      "name": "version: committed counter is monotonic across runs",
+      "setup": [{ "method": "POST", "path": "/api/test/reset", "body": {} }],
+      "fire": { "count": 1, "request": { "method": "POST", "path": "/api/version/bump", "body": {} } },
+      "verify": { "request": { "method": "GET", "path": "/api/state" }, "field": "version" },
+      "invariant": { "kind": "monotonic" }
+    }
+  ]
+}

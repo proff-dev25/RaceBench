@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Demo smoke (golden: 4 pass · 4 fail)
+        run: |
+          set -e
+          OUT=$(bun run demo)
+          echo "$OUT"
+          echo "$OUT" | grep -q "4 pass · 4 fail (expected demo outcome)"
