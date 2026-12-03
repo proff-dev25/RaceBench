@@ -48,8 +48,8 @@
   }
 
   /* ---------- tabs (lazy) ---------- */
-  const loaded = { scenarios: false, results: false, docs: false };
-  const loaders = { scenarios: loadScenarios, results: loadResults, docs: loadDocs };
+  const loaded = { scenarios: false, results: false, docs: false, creator: true };
+  const loaders = { scenarios: loadScenarios, results: loadResults, docs: loadDocs, creator: null };
   const state = { history: null };
 
   function activate(name) {
@@ -59,7 +59,7 @@
       b.setAttribute("aria-selected", String(on));
     });
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
-    if (!loaded[name]) loaders[name]().catch(() => {});
+    if (!loaded[name] && loaders[name]) loaders[name]().catch(() => {});
   }
 
   document.querySelectorAll(".tab").forEach((btn) => {
